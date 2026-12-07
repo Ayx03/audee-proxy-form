@@ -103,7 +103,11 @@
     }
 
     input[type="text"],
-    input[type="email"] {
+    input[type="email"],
+    input[type="date"],
+    input[type="tel"],
+    select,
+    textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -114,7 +118,9 @@
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    input:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
@@ -186,6 +192,91 @@
         flex-direction: column;
         align-items: stretch;
       }
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .address-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .address-zip-row {
+      max-width: 240px;
+    }
+
+    .address-row-3 {
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2,
+      .address-row-3 {
+        grid-template-columns: 1fr;
+      }
+      .address-zip-row {
+        max-width: 100%;
+      }
+    }
+
+    .badge-opt {
+      background: #e5e7eb;
+      color: #374151;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    details.optional-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #fafafa;
+      margin-top: 8px;
+    }
+
+    details.optional-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    .optional-inner {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .actions {
@@ -327,6 +418,197 @@
         <div class="error-msg">请输入至少 8 个字符的半角密码（不能包含空格或全角字符）。</div>
       </div>
 
+      <!-- 可选个人信息与问卷 -->
+      <details class="optional-box">
+        <summary>➕ 选填：个人信息与问卷（個人情報の入力・アンケート，可完全不填）</summary>
+        <div class="optional-inner">
+          <p class="hint" style="margin-top: 0; margin-bottom: 16px;">
+            以下所有项目均为<strong>完全可选</strong>，不填不影响注册，可直接跳过点击最下方按钮提交。如有需要填写，请展开后按需填写。
+          </p>
+
+          <h3 class="section-title">個人情報の入力</h3>
+
+          <!-- 居住国 -->
+          <div class="field">
+            <label class="field-label" for="country">
+              <span class="badge-opt">选填</span>
+              <span>居住国</span>
+            </label>
+            <select id="country" name="country">
+              <option value="">（不填写）</option>
+              <option value="Japan">Japan</option>
+              <option value="China">China</option>
+              <option value="Hong Kong">Hong Kong</option>
+              <option value="Taiwan">Taiwan</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="hint" style="color: var(--accent);">※ EU/EEA加盟国へのサービス提供はございません</div>
+          </div>
+
+          <!-- お名前 -->
+          <div class="field">
+            <div class="field-label">
+              <span class="badge-opt">选填</span>
+              <span>姓名</span>
+              <span class="jp-sub">お名前（姓・名）</span>
+            </div>
+            <div class="grid-2">
+              <input type="text" id="lastName" name="lastName" placeholder="姓（例：山田）" />
+              <input type="text" id="firstName" name="firstName" placeholder="名（例：太郎）" />
+            </div>
+          </div>
+
+          <!-- ふりがな -->
+          <div class="field">
+            <div class="field-label">
+              <span class="badge-opt">选填</span>
+              <span>平假名读音</span>
+              <span class="jp-sub">ふりがな（せい・めい）</span>
+            </div>
+            <div class="grid-2">
+              <input type="text" id="lastNameKana" name="lastNameKana" placeholder="せい（例：やまだ）" />
+              <input type="text" id="firstNameKana" name="firstNameKana" placeholder="めい（例：たろう）" />
+            </div>
+          </div>
+
+          <!-- 性別 -->
+          <div class="field">
+            <div class="field-label">
+              <span class="badge-opt">选填</span>
+              <span>性别</span>
+              <span class="jp-sub">性別</span>
+            </div>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="gender" value="" checked />
+                <span>不填写</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="gender" value="男性" />
+                <span>男性</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="gender" value="女性" />
+                <span>女性</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="gender" value="その他" />
+                <span>その他</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="gender" value="回答しない" />
+                <span>回答しない</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 生年月日 -->
+          <div class="field">
+            <label class="field-label" for="birthday">
+              <span class="badge-opt">选填</span>
+              <span>出生年月日</span>
+              <span class="jp-sub">生年月日</span>
+            </label>
+            <input type="date" id="birthday" name="birthday" />
+            <div class="hint" style="color: var(--accent);">※ 登録後は変更できません（注册后无法更改）</div>
+          </div>
+
+          <!-- 電話番号 -->
+          <div class="field">
+            <div class="field-label">
+              <span class="badge-opt">选填</span>
+              <label for="phone" style="cursor: pointer;">电话号码</label>
+              <span class="jp-sub">電話番号</span>
+              <button type="button" id="randomPhoneBtn" class="btn-inline" style="margin-left: auto; padding: 4px 10px;">🎲 随机生成日本手机号</button>
+            </div>
+            <input type="tel" id="phone" name="phone" inputmode="numeric" placeholder="例：08012345678（半角数字，无连字符）" />
+          </div>
+
+          <!-- 住所 -->
+          <div class="field">
+            <div class="field-label">
+              <span class="badge-opt">选填</span>
+              <span>日本地址与邮编</span>
+              <span class="jp-sub">住所</span>
+              <button type="button" id="randomAddressBtn" class="btn-inline" style="margin-left: auto; padding: 4px 10px;">🎲 随机生成北海道地址</button>
+            </div>
+            <div class="address-stack">
+              <div class="address-zip-row">
+                <input type="text" id="zipcode" name="zipcode" inputmode="numeric" maxlength="7" placeholder="郵便番号（7位半角数字）" />
+              </div>
+              <div class="address-row-3">
+                <select id="prefecture" name="prefecture">
+                  <option value="">都道府県（不选）</option>
+                  <option value="北海道">北海道</option>
+                  <option value="青森県">青森県</option>
+                  <option value="岩手県">岩手県</option>
+                  <option value="宮城県">宮城県</option>
+                  <option value="秋田県">秋田県</option>
+                  <option value="山形県">山形県</option>
+                  <option value="福島県">福島県</option>
+                  <option value="茨城県">茨城県</option>
+                  <option value="栃木県">栃木県</option>
+                  <option value="群馬県">群馬県</option>
+                  <option value="埼玉県">埼玉県</option>
+                  <option value="千葉県">千葉県</option>
+                  <option value="東京都">東京都</option>
+                  <option value="神奈川県">神奈川県</option>
+                  <option value="新潟県">新潟県</option>
+                  <option value="富山県">富山県</option>
+                  <option value="石川県">石川県</option>
+                  <option value="福井県">福井県</option>
+                  <option value="山梨県">山梨県</option>
+                  <option value="長野県">長野県</option>
+                  <option value="岐阜県">岐阜県</option>
+                  <option value="静岡県">静岡県</option>
+                  <option value="愛知県">愛知県</option>
+                  <option value="三重県">三重県</option>
+                  <option value="滋賀県">滋賀県</option>
+                  <option value="京都府">京都府</option>
+                  <option value="大阪府">大阪府</option>
+                  <option value="兵庫県">兵庫県</option>
+                  <option value="奈良県">奈良県</option>
+                  <option value="和歌山県">和歌山県</option>
+                  <option value="鳥取県">鳥取県</option>
+                  <option value="島根県">島根県</option>
+                  <option value="岡山県">岡山県</option>
+                  <option value="広島県">広島県</option>
+                  <option value="山口県">山口県</option>
+                  <option value="徳島県">徳島県</option>
+                  <option value="香川県">香川県</option>
+                  <option value="愛媛県">愛媛県</option>
+                  <option value="高知県">高知県</option>
+                  <option value="福岡県">福岡県</option>
+                  <option value="佐賀県">佐賀県</option>
+                  <option value="長崎県">長崎県</option>
+                  <option value="熊本県">熊本県</option>
+                  <option value="大分県">大分県</option>
+                  <option value="宮崎県">宮崎県</option>
+                  <option value="鹿児島県">鹿児島県</option>
+                  <option value="沖縄県">沖縄県</option>
+                </select>
+                <input type="text" id="city" name="city" placeholder="市区郡町村" />
+                <input type="text" id="street" name="street" placeholder="番地（例：1-1-1）" />
+              </div>
+              <input type="text" id="building" name="building" placeholder="建物名・部屋番号(任意)" />
+            </div>
+          </div>
+
+          <h3 class="section-title" style="margin-top: 22px;">アンケート</h3>
+
+          <!-- 番組へのご意見・ご要望 -->
+          <div class="field" style="margin-bottom: 4px;">
+            <label class="field-label" for="feedback">
+              <span class="badge-opt">选填</span>
+              <span>对节目或会员服务的意见与建议</span>
+              <span class="jp-sub">番組へのご意見・ご要望（任意）</span>
+            </label>
+            <textarea id="feedback" name="feedback" rows="3" maxlength="200" placeholder="番組や会員限定サービスに関するご意見やご要望を自由にお書きください。"></textarea>
+            <div class="char-count"><span id="feedbackCount">0</span>/200</div>
+          </div>
+        </div>
+      </details>
+
       <div class="actions">
         <button type="submit" class="btn-primary">校验并生成代注册信息</button>
         <button type="button" id="resetBtn" class="btn-secondary">清空重填</button>
@@ -354,6 +636,69 @@
     const downloadBtn = document.getElementById('downloadBtn');
     const resetBtn = document.getElementById('resetBtn');
     const copyStatus = document.getElementById('copyStatus');
+    const randomPhoneBtn = document.getElementById('randomPhoneBtn');
+    const randomAddressBtn = document.getElementById('randomAddressBtn');
+    const feedbackInput = document.getElementById('feedback');
+    const feedbackCount = document.getElementById('feedbackCount');
+
+    function toHalfWidthDigits(str) {
+      return str
+        .replace(/[０-９]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+        .replace(/[-－ー\s]/g, '');
+    }
+
+    document.getElementById('zipcode').addEventListener('input', (e) => {
+      e.target.value = toHalfWidthDigits(e.target.value).replace(/\D/g, '').slice(0, 7);
+    });
+
+    document.getElementById('phone').addEventListener('input', (e) => {
+      e.target.value = toHalfWidthDigits(e.target.value).replace(/\D/g, '').slice(0, 11);
+    });
+
+    feedbackInput.addEventListener('input', () => {
+      feedbackCount.textContent = String(feedbackInput.value.length);
+    });
+
+    randomPhoneBtn.addEventListener('click', () => {
+      const prefixes = ['090', '080', '070'];
+      const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+      const body = String(Math.floor(10000000 + Math.random() * 90000000));
+      document.getElementById('phone').value = `${prefix}${body}`;
+    });
+
+    const hokkaidoAddressPool = [
+      { zip: '0600005', city: '札幌市中央区北五条西' },
+      { zip: '0600062', city: '札幌市中央区南二条西' },
+      { zip: '0010015', city: '札幌市北区北十五条西' },
+      { zip: '0640806', city: '札幌市中央区南六条西' },
+      { zip: '0400063', city: '函館市若松町' },
+      { zip: '0700031', city: '旭川市一条通' },
+      { zip: '0470032', city: '小樽市稲穂' }
+    ];
+    const jpBuildings = [
+      'サンライズハイツ',
+      'メゾン桜',
+      'パークサイドレジデンス',
+      'グランドコート',
+      'ベルメゾン',
+      'グリーンヒルズ'
+    ];
+
+    randomAddressBtn.addEventListener('click', () => {
+      const pick = hokkaidoAddressPool[Math.floor(Math.random() * hokkaidoAddressPool.length)];
+      const chome = Math.floor(Math.random() * 6) + 1;
+      const ban = Math.floor(Math.random() * 20) + 1;
+      const go = Math.floor(Math.random() * 15) + 1;
+      const bldg = jpBuildings[Math.floor(Math.random() * jpBuildings.length)];
+      const floor = Math.floor(Math.random() * 6) + 1;
+      const room = `${floor}0${Math.floor(Math.random() * 8) + 1}`;
+
+      document.getElementById('zipcode').value = pick.zip;
+      document.getElementById('prefecture').value = '北海道';
+      document.getElementById('city').value = pick.city;
+      document.getElementById('street').value = `${chome}-${ban}-${go}`;
+      document.getElementById('building').value = `${bldg} ${floor}階 ${room}号室`;
+    });
 
     function setError(fieldName, hasError) {
       const el = document.querySelector(`[data-field="${fieldName}"]`);
@@ -410,12 +755,50 @@
           ? '由代注册随机生成符合规则的密码并发送'
           : customPw;
 
-      const summary = [
+      const optionalLines = [];
+      const country = document.getElementById('country').value;
+      const lastName = document.getElementById('lastName').value.trim();
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastNameKana = document.getElementById('lastNameKana').value.trim();
+      const firstNameKana = document.getElementById('firstNameKana').value.trim();
+      const genderEl = form.querySelector('input[name="gender"]:checked');
+      const gender = genderEl ? genderEl.value : '';
+      const birthday = document.getElementById('birthday').value;
+      const phone = toHalfWidthDigits(document.getElementById('phone').value.trim());
+      const zipcode = toHalfWidthDigits(document.getElementById('zipcode').value.trim());
+      const prefecture = document.getElementById('prefecture').value;
+      const city = document.getElementById('city').value.trim();
+      const street = document.getElementById('street').value.trim();
+      const building = document.getElementById('building').value.trim();
+      const feedback = feedbackInput.value.trim();
+
+      if (country) optionalLines.push(`- 居住国: ${country}`);
+      if (lastName || firstName) optionalLines.push(`- お名前: ${lastName} ${firstName}`.trim());
+      if (lastNameKana || firstNameKana) optionalLines.push(`- ふりがな: ${lastNameKana} ${firstNameKana}`.trim());
+      if (gender) optionalLines.push(`- 性別: ${gender}`);
+      if (birthday) optionalLines.push(`- 生年月日: ${birthday}`);
+      if (phone) optionalLines.push(`- 電話番号: ${phone}`);
+      if (zipcode || prefecture || city || street || building) {
+        optionalLines.push(`- 住所: ${[zipcode ? `〒${zipcode}` : '', prefecture, city, street, building].filter(Boolean).join(' ')}`);
+      }
+      if (feedback) optionalLines.push(`- 番組へのご意見・ご要望: ${feedback}`);
+
+      const summaryParts = [
         '【AuDee Membership 账号代注册信息】',
         `1. 电子邮箱 (メールアドレス): ${email}`,
-        `2. 密码 (パスワード): ${pwText}`,
-        '※ 请留意邮箱收件箱，收到 AuDee 注册引导邮件（登録案内メール）后，请将邮件中的链接（URL）或邮件内容发给我们继续注册。'
-      ].join('\n');
+        `2. 密码 (パスワード): ${pwText}`
+      ];
+
+      if (optionalLines.length > 0) {
+        summaryParts.push('3. 选填个人信息与问卷:');
+        summaryParts.push(...optionalLines);
+      } else {
+        summaryParts.push('3. 选填个人信息与问卷: （未填写，跳过）');
+      }
+
+      summaryParts.push('※ 请留意邮箱收件箱，收到 AuDee 注册引导邮件（登録案内メール）后，请将邮件中的链接（URL）或邮件内容发给我们继续注册。');
+
+      const summary = summaryParts.join('\n');
 
       outputText.textContent = summary;
       outputCard.classList.add('visible');
@@ -445,6 +828,7 @@
       form.reset();
       customPasswordInput.disabled = true;
       genPwBtn.disabled = true;
+      feedbackCount.textContent = '0';
       document.querySelectorAll('.field').forEach((el) => el.classList.remove('has-error'));
       outputCard.classList.remove('visible');
       copyStatus.textContent = '';
